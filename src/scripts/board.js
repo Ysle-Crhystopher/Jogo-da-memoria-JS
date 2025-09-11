@@ -1,18 +1,60 @@
-class Aluno {
-    /*dentro dos () é o que o usuario vai dar */
-    constructor(nome,idade) {
-        /*o This diz para o nome o seu valor e diz para idade seu valor */
-        this.nome = nome;
-        this.idade = idade;
-    }
-    /*o "apresentar" no codigo é a mesma coisa de uma funcao, ou seja é uma 
-    funcao com o nome apresentar e deve fazer sentido com a class*/ 
-    apresentar() {
-        /*console log é um "print" E TEM QUE USAR O `` NO CONSOLE
-         LOG DA FUNCAO POIS SOMENTE COM `` DA PRA ABRIR CLASSES*/
-        console.log(`ola meu nome é ${this.nome} e tenho ${this.idade} anos de idade.`);
+class BoardMenager{
+     //ATRIBUTOS
+
+    //vai gerenciar as cartas dentro do tabuleiro
+    cardManager; //vai manipular as cartas dentro da tabuleiro
+    
+    //armazena uma referencia ao elemento do tabuleiro na pagina
+    Node;//elemento DOM = 
+    
+    //numeros Contagens
+
+    //numeros de imagens diferentes na biblioteca
+    numImgs;//numero de imagens dentro da pasta img
+    
+    //numero de cartas no tabuleiro na partida atual
+    carNumCards;//proximos numeros de cartas no tabuleiro
+
+    //CONTRUTOR DA CLASSE - Da os valores da classe ou seja faz ela funcionar
+    
+    constructor(id, numImgs, cardManager) {
+        //trazer o elemento que for enviado pelo ID
+        this.Node = document.getElementById(id)
+        //-------------*---------
+        this.numImgs = numImgs
+        this.cardManager = cardManager
     }
 
+    //METODOS
+
+    //apaga o conteudo do tabuleiro
+    clear() {
+        //inerHTML = "" vai limpar o que tiver dentro de NODE - o node nao sabemos
+        //o que é, so saberemos o valor dele no this
+        this.Node.innerHTML = ""
+    }
+
+    //preenche o numero recebido de cartas no tabuleiro
+    fill(numberCards) {
+        //checar se o numero de cartas viradas é igual as imagens ou seja se a pessoa acertou ou nao
+        if(numberCards > 2 * this.numImgs) {
+            //mensagem de erro
+            console.error(`Erro: Não há imagens suficientes para ${numberCards} cartas.`)
+
+            //faz voltar ao normal se o jogador nao fazer o ponto
+            numberCards = 2 * this.numImgs;
+        }
+
+        this.clear();//limpa o tabuleiro
+        this.addCard(this.cardManager.gen(1))//adicionar uma nova carta
+    }
+
+    //adiciona UMA carta no tabuleiro
+    addCard(card) {
+        this.Node.appendChild(card);
+
+    }
+
+
+
 }
-/*"const" é umavariavel que nao da pra mudar, tem que ter sempre o "new"*/
-const aluno1 = new Aluno("Ysle", 16);
